@@ -203,3 +203,87 @@ class JobApplication(models.Model):
     def __str__(self):
         job_title = self.job.title if self.job else 'General Application'
         return f"{self.name} - {job_title}"
+
+
+class Event(models.Model):
+    CATEGORY_CHOICES = [
+        ('Seminar', 'Seminar'),
+        ('Webinar', 'Webinar'),
+        ('Workshop', 'Workshop'),
+        ('Bootcamp', 'Bootcamp'),
+        ('Other', 'Other'),
+    ]
+    MODE_CHOICES = [
+        ('Offline', 'Offline'),
+        ('Online', 'Online'),
+        ('Hybrid', 'Hybrid'),
+    ]
+
+    title = models.CharField(max_length=255)
+    category = models.CharField(max_length=50, choices=CATEGORY_CHOICES, default='Seminar')
+    date = models.CharField(max_length=100)
+    time = models.CharField(max_length=100, blank=True, default='')
+    mode = models.CharField(max_length=50, choices=MODE_CHOICES, default='Offline')
+    location = models.CharField(max_length=255, blank=True, default='')
+    speaker = models.CharField(max_length=255, blank=True, default='')
+    speaker_role = models.CharField(max_length=255, blank=True, default='')
+    image = models.ImageField(upload_to='events/', blank=True, null=True)
+    description = models.TextField()
+    highlights = models.JSONField(default=list, blank=True)
+    entry_label = models.CharField(max_length=100, default='Free Entry')
+    is_active = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Event"
+        verbose_name_plural = "Events"
+        ordering = ['order', '-created_at']
+
+    def __str__(self):
+        return f"{self.title} ({self.category})"
+
+    def save(self, *args, **kwargs):
+        if self.image:
+            self.image = compress_image(self.image)
+        super().save(*args, **kwargs)
+
+
+class EventGalleryPhoto(models.Model):
+    title = models.CharField(max_length=255, blank=True, default='')
+    category = models.CharField(max_length=100, blank=True, default='Event Photo')
+    image = models.ImageField(upload_to='events/gallery/')
+    order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Event Gallery Photo"
+        verbose_name_plural = "Event Gallery Photos"
+        ordering = ['order', '-created_at']
+
+    def __str__(self):
+        return self.title or f"Event Photo (ID: {self.id})"
+
+    def save(self, *args, **kwargs):
+        self.image = compress_image(self.image)
+        super().save(*args, **kwargs)
+
+
+class EventRegistration(models.Model):
+    event = models.ForeignKey(Event, on_delete=models.SET_NULL, null=True, blank=True, related_name='registrations')
+    event_title = models.CharField(max_length=255, blank=True, default='')
+    name = models.CharField(max_length=255)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    college_or_city = models.CharField(max_length=255, blank=True, default='')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Event Registration"
+        verbose_name_plural = "Event Registrations"
+        ordering = ['-created_at']
+
+    def __str__(self):
+        title = self.event.title if self.event else (self.event_title or 'Event')
+        return f"{self.name} - {title}"
+

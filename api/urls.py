@@ -8,7 +8,10 @@ from .views import (
     TrainerListView,
     CourseViewSet,
     CareerListView,
-    JobApplicationCreateView
+    JobApplicationCreateView,
+    EventListView,
+    EventGalleryPhotoListView,
+    EventRegistrationCreateView,
 )
 
 router = DefaultRouter()
@@ -23,4 +26,7 @@ urlpatterns = [
     path('trainers/', TrainerListView.as_view(), name='trainers-list'),
     path('careers/', CareerListView.as_view(), name='careers-list'),
     path('job-application/', JobApplicationCreateView.as_view(), name='job-application'),
+    path('events/', EventListView.as_view(), name='events-list'),
+    path('event-gallery/', EventGalleryPhotoListView.as_view(), name='event-gallery-list'),
+    path('event-registrations/', EventRegistrationCreateView.as_view(), name='event-registration'),
 ]

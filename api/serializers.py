@@ -1,5 +1,17 @@
 from rest_framework import serializers
-from .models import ContactInquiry, CourseEnquiry, BrochureRequest, PlacedStudent, Trainer, Course, Career, JobApplication
+from .models import (
+    ContactInquiry,
+    CourseEnquiry,
+    BrochureRequest,
+    PlacedStudent,
+    Trainer,
+    Course,
+    Career,
+    JobApplication,
+    Event,
+    EventGalleryPhoto,
+    EventRegistration,
+)
 
 class ContactInquirySerializer(serializers.ModelSerializer):
     class Meta:
@@ -63,3 +75,25 @@ class JobApplicationSerializer(serializers.ModelSerializer):
         model = JobApplication
         fields = '__all__'
         read_only_fields = ['created_at']
+
+
+class EventSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Event
+        fields = '__all__'
+        read_only_fields = ['created_at']
+
+
+class EventGalleryPhotoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = EventGalleryPhoto
+        fields = '__all__'
+        read_only_fields = ['created_at']
+
+
+class EventRegistrationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = EventRegistration
+        fields = '__all__'
+        read_only_fields = ['created_at']
+

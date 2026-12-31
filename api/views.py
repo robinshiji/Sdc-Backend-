@@ -1,6 +1,18 @@
 from rest_framework.generics import CreateAPIView, ListAPIView
 from rest_framework.viewsets import ReadOnlyModelViewSet
-from .models import ContactInquiry, CourseEnquiry, BrochureRequest, PlacedStudent, Trainer, Course, Career, JobApplication
+from .models import (
+    ContactInquiry,
+    CourseEnquiry,
+    BrochureRequest,
+    PlacedStudent,
+    Trainer,
+    Course,
+    Career,
+    JobApplication,
+    Event,
+    EventGalleryPhoto,
+    EventRegistration,
+)
 from .serializers import (
     ContactInquirySerializer,
     CourseEnquirySerializer,
@@ -9,7 +21,10 @@ from .serializers import (
     TrainerSerializer,
     CourseSerializer,
     CareerSerializer,
-    JobApplicationSerializer
+    JobApplicationSerializer,
+    EventSerializer,
+    EventGalleryPhotoSerializer,
+    EventRegistrationSerializer,
 )
 
 class ContactInquiryCreateView(CreateAPIView):
@@ -51,3 +66,18 @@ class CareerListView(ListAPIView):
 class JobApplicationCreateView(CreateAPIView):
     queryset = JobApplication.objects.all()
     serializer_class = JobApplicationSerializer
+
+
+class EventListView(ListAPIView):
+    queryset = Event.objects.filter(is_active=True)
+    serializer_class = EventSerializer
+
+
+class EventGalleryPhotoListView(ListAPIView):
+    queryset = EventGalleryPhoto.objects.all()
+    serializer_class = EventGalleryPhotoSerializer
+
+
+class EventRegistrationCreateView(CreateAPIView):
+    queryset = EventRegistration.objects.all()
+    serializer_class = EventRegistrationSerializer
