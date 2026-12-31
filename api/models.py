@@ -229,7 +229,6 @@ class Event(models.Model):
     speaker_role = models.CharField(max_length=255, blank=True, default='')
     image = models.ImageField(upload_to='events/', blank=True, null=True)
     description = models.TextField()
-    highlights = models.JSONField(default=list, blank=True)
     entry_label = models.CharField(max_length=100, default='Free Entry')
     is_active = models.BooleanField(default=True)
     order = models.PositiveIntegerField(default=0)
